@@ -21,7 +21,7 @@ def main():
         print("ERROR: No products returned from Shopify", file=sys.stderr)
         sys.exit(1)
 
-    rows = ["id\ttitle\tdescription\tlink\timage_link\tprice\tavailability\tbrand"]
+    rows = ["id\ttitle\tdescription\tlink\timage_link\tprice\tavailability\tbrand\ttarget_countries"]
     for p in products:
         variants = p.get('variants', [])
         images = p.get('images', [])
@@ -31,7 +31,7 @@ def main():
         link = PRODUCT_BASE + p['handle']
         desc = clean(strip_html(p.get('body_html', '')))[:500]
         rows.append(
-            f"{p['id']}\t{clean(p['title'])}\t{desc}\t{link}\t{img}\t{price} TRY\t{avail}\t{BRAND}"
+            f"{p['id']}\t{clean(p['title'])}\t{desc}\t{link}\t{img}\t{price} TRY\t{avail}\t{BRAND}\tTR"
         )
 
     with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
