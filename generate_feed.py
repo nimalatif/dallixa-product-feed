@@ -21,17 +21,17 @@ def main():
         print("ERROR: No products returned from Shopify", file=sys.stderr)
         sys.exit(1)
 
-    rows = ["id\ttitle\tdescription\tlink\timage_link\tprice\tavailability\tbrand\ttarget_countries\tseller_name"]
+    rows = ["item_id\ttitle\tdescription\turl\timage_url\tprice\tavailability\tbrand\ttarget_countries\tseller_name\tstore_country"]
     for p in products:
         variants = p.get('variants', [])
         images = p.get('images', [])
         price = variants[0]['price'] if variants else ''
-        avail = 'in stock' if any(v.get('available') for v in variants) else 'out of stock'
+        avail = 'in_stock' if any(v.get('available') for v in variants) else 'out_of_stock'
         img = images[0]['src'] if images else ''
-        link = PRODUCT_BASE + p['handle']
+        url = PRODUCT_BASE + p['handle']
         desc = clean(strip_html(p.get('body_html', '')))[:500]
         rows.append(
-            f"{p['id']}\t{clean(p['title'])}\t{desc}\t{link}\t{img}\t{price} TRY\t{avail}\t{BRAND}\tTR\tQuantum Aesthetics"
+            f"{p['id']}\t{clean(p['title'])}\t{desc}\t{url}\t{img}\t{price} TRY\t{avail}\t{BRAND}\tTR\tQuantum Aesthetics\tTR"
         )
 
     with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
